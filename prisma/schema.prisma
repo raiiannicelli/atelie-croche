@@ -1,0 +1,107 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Store {
+  id               String       @id @default(uuid()) @db.Uuid
+  ownerId          String       @unique @map("owner_id") @db.Uuid
+  name             String       @db.VarChar(120)
+  slug             String       @unique @db.VarChar(80)
+  whatsappNumber   String       @map("whatsapp_number") @db.VarChar(20)
+  pixKey           String?      @map("pix_key") @db.VarChar(100)
+  greetingMessage  String?      @default("Olá, Ateliê! Gostaria de fazer o seguinte pedido:") @map("greeting_message") @db.Text
+  instagramHandle  String?      @default("@ateliefioetrama") @map("instagram_handle") @db.VarChar(80)
+  bannerUrl        String?      @map("banner_url") @db.Text
+  avatarUrl        String?      @map("avatar_url") @db.Text
+  active           Boolean      @default(true)
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  categories       Category[]
+  products         Product[]
+  orders           Order[]
+
+  @@map("stores")
+}
+
+model Category {
+  id           String     @id @default(uuid()) @db.Uuid
+  storeId      String     @map("store_id") @db.Uuid
+  name         String     @db.VarChar(80)
+  slug         String     @db.VarChar(80)
+  displayOrder Int        @default(0) @map("display_order")
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  store        Store      @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  products     Product[]
+
+  @@unique([storeId, slug])
+  @@map("categories")
+}
+
+model Product {
+  id               String         @id @default(uuid()) @db.Uuid
+  storeId          String         @map("store_id") @db.Uuid
+  categoryId       String?        @map("category_id") @db.Uuid
+  title            String         @db.VarChar(150)
+  slug             String         @db.VarChar(160)
+  description      String?        @db.Text
+  price            Decimal        @db.Decimal(10, 2)
+  promotionalPrice Decimal?       @map("promotional_price") @db.Decimal(10, 2)
+  isMadeToOrder    Boolean        @default(false) @map("is_made_to_order")
+  productionDays   Int?           @default(5) @map("production_days")
+  availableColors  String[]       @default([]) @map("available_colors")
+  availableSizes   String[]       @default([]) @map("available_sizes")
+  inStock          Boolean        @default(true) @map("in_stock")
+  featured         Boolean        @default(false)
+  active           Boolean        @default(true)
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+
+  store            Store          @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  category         Category?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  images           ProductImage[]
+
+  @@unique([storeId, slug])
+  @@index([storeId, active, inStock])
+  @@map("products")
+}
+
+model ProductImage {
+  id           String   @id @default(uuid()) @db.Uuid
+  productId    String   @map("product_id") @db.Uuid
+  imageUrl     String   @map("image_url") @db.Text
+  colorName    String?  @map("color_name") @db.VarChar(50)
+  displayOrder Int      @default(0) @map("display_order")
+  isCover      Boolean  @default(false) @map("is_cover")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, displayOrder])
+  @@map("product_images")
+}
+
+model Order {
+  id            String   @id @default(uuid()) @db.Uuid
+  storeId       String   @map("store_id") @db.Uuid
+  orderCode     String   @unique @map("order_code") @db.VarChar(20)
+  customerName  String?  @map("customer_name") @db.VarChar(100)
+  customerNote  String?  @map("customer_note") @db.Text
+  totalAmount   Decimal  @map("total_amount") @db.Decimal(10, 2)
+  itemsPayload  Json     @map("items_payload")
+  status        String   @default("dispatched_to_whatsapp") @db.VarChar(30)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  store         Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  @@index([storeId, createdAt])
+  @@map("orders")
+}

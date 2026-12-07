@@ -1,0 +1,112 @@
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #E9E1D4; /* Off-White surface */
+    color: #2E2E2E;            /* Faded Black */
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* 90s Grunge Visual Helpers */
+.duct-tape {
+  background-color: rgba(181, 166, 66, 0.45); /* Dirty Yellow tape */
+  backdrop-filter: blur(1px);
+  transform: rotate(-1.5deg);
+  border: 1px dashed rgba(46, 46, 46, 0.3);
+  box-shadow: 0 1px 3px rgba(46, 46, 46, 0.2);
+}
+
+.duct-tape-right {
+  background-color: rgba(181, 166, 66, 0.45);
+  backdrop-filter: blur(1px);
+  transform: rotate(2deg);
+  border: 1px dashed rgba(46, 46, 46, 0.3);
+  box-shadow: 0 1px 3px rgba(46, 46, 46, 0.2);
+}
+
+.zine-card {
+  background-color: #E9E1D4;
+  border: 2px solid #2E2E2E;
+  box-shadow: 5px 5px 0px 0px #2E2E2E;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zine-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px 0px #2E2E2E;
+}
+
+.zine-card-dark {
+  background-color: #2E2E2E;
+  color: #E9E1D4;
+  border: 2px solid #E9E1D4;
+  box-shadow: 5px 5px 0px 0px #8C2727;
+}
+
+.btn-grunge-primary {
+  background-color: #2E2E2E;
+  color: #E9E1D4;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  border: 2px solid #2E2E2E;
+  box-shadow: 3px 3px 0px 0px #8C2727;
+  transition: all 0.15s ease;
+}
+
+.btn-grunge-primary:hover {
+  background-color: #3d3d3d;
+  box-shadow: 4px 4px 0px 0px #8C2727;
+}
+
+.btn-grunge-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #8C2727;
+}
+
+.btn-grunge-zap {
+  background-color: #6B8E23; /* Olive Drab */
+  color: #E9E1D4;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  border: 2px solid #2E2E2E;
+  box-shadow: 4px 4px 0px 0px #2E2E2E;
+  transition: all 0.15s ease;
+}
+
+.btn-grunge-zap:hover {
+  background-color: #5c7b1e;
+  box-shadow: 5px 5px 0px 0px #2E2E2E;
+}
+
+.btn-grunge-zap:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #2E2E2E;
+}
+
+.stamp-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1.5px solid currentColor;
+}

@@ -1,0 +1,13 @@
+:root {
+  /* 90s Grunge Rock Palette (design.md) */
+  --color-primary: #2E2E2E;   /* Faded Black */
+  --color-secondary: #B5A642; /* Dirty Yellow */
+  --color-tertiary: #8C2727;  /* Muted Red */
+  --color-neutral: #E9E1D4;   /* Off-White */
+  --color-surface: #6B8E23;   /* Olive Drab */
+  --color-accent: #3B5998;    /* Denim Blue */
+  --color-concrete: #7A7A7A;  /* Concrete Grey */
+  --color-warm: #A84700;      /* Burnt Orange */
+
+  --font-mono: 'Courier New', Courier, monospace;
+}
